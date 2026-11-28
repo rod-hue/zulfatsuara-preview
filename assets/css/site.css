@@ -686,3 +686,6 @@ body{overflow-x:clip}
 @media (min-width:981px){.rec .bill:last-child:nth-child(12){grid-column:1/-1}}
 main>section,main>.slash,.ft-sec{overflow-x:clip}
 .slash-wrap{overflow:hidden}
+.credit{margin:22px 0 0;padding-top:18px;border-top:1px solid var(--line-d);text-align:center;font-size:14px;color:var(--on-dark-faint)}
+.credit a,.ft-sec .credit a{color:#fff;font-size:14px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.blog-foot .credit{margin:0;padding:0;border:0;width:100%}
