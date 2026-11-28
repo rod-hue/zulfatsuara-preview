@@ -128,11 +128,11 @@ $$('.name .w').forEach((w, wi) => {
 (async () => {
   const wall = $('.wall'); if (!wall) return;
   let list = [];
-  try { list = await (await fetch('assets/data/wall.json')).json(); } catch (e) { return; }
+  try { list = await (await fetch((window.ZS_BASE || '') + 'assets/data/wall.json')).json(); } catch (e) { return; }
   const half = Math.ceil(list.length / 2);
   [list.slice(0, half), list.slice(half)].forEach((set, r) => {
     const row = document.createElement('div'); row.className = 'row' + (r ? ' rev' : '');
-    [...set, ...set].forEach((src, i) => { const im = new Image(); im.src = 'assets/img/' + src; im.loading = 'lazy'; im.alt = i < set.length ? 'Zulfat Suara with Nashville neighbors' : ''; if (i >= set.length) im.setAttribute('aria-hidden', 'true'); row.appendChild(im); });
+    [...set, ...set].forEach((src, i) => { const im = new Image(); im.src = (window.ZS_BASE || '') + 'assets/img/' + src; im.loading = 'lazy'; im.alt = i < set.length ? 'Zulfat Suara with Nashville neighbors' : ''; if (i >= set.length) im.setAttribute('aria-hidden', 'true'); row.appendChild(im); });
     wall.appendChild(row);
   });
 })();
